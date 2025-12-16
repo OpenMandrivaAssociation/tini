@@ -1,0 +1,38 @@
+From 4df9bb03763997365c96f518b26d8a670692c5d4 Mon Sep 17 00:00:00 2001
+From: Peter van Dijk <peter.van.dijk@powerdns.com>
+Date: Thu, 7 May 2020 22:26:45 +0200
+Subject: [PATCH 04/15] add `chmod +x` step to signed download docs
+
+I can see how it's inconsistent that I don't also repeat the `ENTRYPOINT`/`CMD` lines, but I somehow managed to only miss the `chmod` when combining the steps.
+---
+ README.md        | 1 +
+ tpl/README.md.in | 1 +
+ 2 files changed, 2 insertions(+)
+
+diff --git a/README.md b/README.md
+index e7e24db..817733e 100644
+--- a/README.md
++++ b/README.md
+@@ -90,6 +90,7 @@ your package manager):
+     ADD https://github.com/krallin/tini/releases/download/${TINI_VERSION}/tini.asc /tini.asc
+     RUN gpg --batch --keyserver hkp://p80.pool.sks-keyservers.net:80 --recv-keys 595E85A6B1B4779EA4DAAEC70B588DFF0527A9B7 \
+      && gpg --batch --verify /tini.asc /tini
++    RUN chmod +x /tini
+ 
+ 
+ ### Verifying binaries via checksum ###
+diff --git a/tpl/README.md.in b/tpl/README.md.in
+index 3f95895..4bcfacc 100644
+--- a/tpl/README.md.in
++++ b/tpl/README.md.in
+@@ -90,6 +90,7 @@ your package manager):
+     ADD https://github.com/krallin/tini/releases/download/${TINI_VERSION}/tini.asc /tini.asc
+     RUN gpg --batch --keyserver hkp://p80.pool.sks-keyservers.net:80 --recv-keys 595E85A6B1B4779EA4DAAEC70B588DFF0527A9B7 \
+      && gpg --batch --verify /tini.asc /tini
++    RUN chmod +x /tini
+ 
+ 
+ ### Verifying binaries via checksum ###
+-- 
+2.51.2
+

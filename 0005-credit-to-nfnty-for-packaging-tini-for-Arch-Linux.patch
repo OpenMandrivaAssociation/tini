@@ -1,0 +1,47 @@
+From 9d647c3c17a4cb3c19cfdae62b08fa6d3780a73c Mon Sep 17 00:00:00 2001
+From: Cedric Meury <cedric@meury.com>
+Date: Thu, 25 Aug 2016 08:28:13 +0200
+Subject: [PATCH 05/15] credit to nfnty for packaging tini for Arch Linux
+
+---
+ README.md        | 2 ++
+ tpl/README.md.in | 2 ++
+ 2 files changed, 4 insertions(+)
+
+diff --git a/README.md b/README.md
+index 817733e..76ed5f2 100644
+--- a/README.md
++++ b/README.md
+@@ -299,6 +299,7 @@ Special thanks to:
+ 
+   + [Danilo Bürger][40] for packaging Tini for Alpine
+   + [Asko Soukka][41] for packaging Tini for Nix
++  + [nfnty][42] for packaging Tini for Arch Linux
+ 
+ 
+   [0]: https://github.com/krallin/tini/issues/8
+@@ -314,3 +315,4 @@ Special thanks to:
+   [34]: https://github.com/pks-t
+   [40]: https://github.com/danilobuerger
+   [41]: https://github.com/datakurre
++  [42]: https://github.com/nfnty/pkgbuilds/tree/master/tini/tini
+diff --git a/tpl/README.md.in b/tpl/README.md.in
+index 4bcfacc..2124c5e 100644
+--- a/tpl/README.md.in
++++ b/tpl/README.md.in
+@@ -299,6 +299,7 @@ Special thanks to:
+ 
+   + [Danilo Bürger][40] for packaging Tini for Alpine
+   + [Asko Soukka][41] for packaging Tini for Nix
++  + [nfnty][42] for packaging Tini for Arch Linux
+ 
+ 
+   [0]: https://github.com/krallin/tini/issues/8
+@@ -314,3 +315,4 @@ Special thanks to:
+   [34]: https://github.com/pks-t
+   [40]: https://github.com/danilobuerger
+   [41]: https://github.com/datakurre
++  [42]: https://github.com/nfnty/pkgbuilds/tree/master/tini/tini
+-- 
+2.51.2
+

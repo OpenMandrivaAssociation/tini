@@ -1,0 +1,61 @@
+From 369448a167e8b3da4ca5bca0b3307500c3371828 Mon Sep 17 00:00:00 2001
+From: Terry Burton <tez@terryburton.co.uk>
+Date: Sun, 5 Feb 2023 17:26:32 +0000
+Subject: [PATCH 15/15] Document TINI_KILL_PROCESS_GROUP environment variable
+
+---
+ README.md        | 13 +++++++++----
+ tpl/README.md.in | 13 +++++++++----
+ 2 files changed, 18 insertions(+), 8 deletions(-)
+
+diff --git a/README.md b/README.md
+index 3ba4b15..ce044eb 100644
+--- a/README.md
++++ b/README.md
+@@ -202,10 +202,15 @@ and ctrl-C it, nothing happens: SIGINT is sent to the 'sh' process,
+ but that shell won't react to it while it is waiting for the 'sleep'
+ to finish.
+ 
+-With the `-g` option, Tini kills the child process group , so that
+-every process in the group gets the signal. This corresponds more
+-closely to what happens when you do ctrl-C etc. in a terminal: The
+-signal is sent to the foreground process group.
++You can configure Tini to kill the child process group, so that every process
++in the group gets the signal, by either:
++
++  + Passing the `-g` argument to Tini (`tini -g -- ...`)
++  + Setting the environment variable `TINI_KILL_PROCESS_GROUP`
++    (e.g. `export TINI_KILL_PROCESS_GROUP=`).
++
++This corresponds more closely to what happens when you do ctrl-C etc. in a
++terminal: The signal is sent to the foreground process group.
+ 
+     docker run --rm --entrypoint tini krallin/ubuntu-tini -g -- sh -c 'sleep 10'
+ 
+diff --git a/tpl/README.md.in b/tpl/README.md.in
+index 5088bda..2ebcff7 100644
+--- a/tpl/README.md.in
++++ b/tpl/README.md.in
+@@ -202,10 +202,15 @@ and ctrl-C it, nothing happens: SIGINT is sent to the 'sh' process,
+ but that shell won't react to it while it is waiting for the 'sleep'
+ to finish.
+ 
+-With the `-g` option, Tini kills the child process group , so that
+-every process in the group gets the signal. This corresponds more
+-closely to what happens when you do ctrl-C etc. in a terminal: The
+-signal is sent to the foreground process group.
++You can configure Tini to kill the child process group, so that every process
++in the group gets the signal, by either:
++
++  + Passing the `-g` argument to Tini (`tini -g -- ...`)
++  + Setting the environment variable `TINI_KILL_PROCESS_GROUP`
++    (e.g. `export TINI_KILL_PROCESS_GROUP=`).
++
++This corresponds more closely to what happens when you do ctrl-C etc. in a
++terminal: The signal is sent to the foreground process group.
+ 
+     docker run --rm --entrypoint tini krallin/ubuntu-tini -g -- sh -c 'sleep 10'
+ 
+-- 
+2.51.2
+

@@ -1,0 +1,46 @@
+From 7724cbeba421428f55b3ff52d9b01b6d3dd3a515 Mon Sep 17 00:00:00 2001
+From: Thomas Orozco <thomas@orozco.fr>
+Date: Thu, 8 May 2025 16:24:42 +0200
+Subject: [PATCH 12/15] Update "ENV key value" format in README
+
+Credit to @aoshfan, in #226, I needed to also update the template.
+
+at the moment it using legacy forward and prompt a warning to change to recommended format,
+
+Fixing this will not prompt a warning.
+
+Reference: https://docs.docker.com/reference/build-checks/legacy-key-value-format/
+---
+ README.md        | 2 +-
+ tpl/README.md.in | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/README.md b/README.md
+index 9caf8aa..d309850 100644
+--- a/README.md
++++ b/README.md
+@@ -59,7 +59,7 @@ In Docker, you will want to use an entrypoint so you don't have to remember
+ to manually invoke Tini:
+ 
+     # Add Tini
+-    ENV TINI_VERSION v0.19.0
++    ENV TINI_VERSION=v0.19.0
+     ADD https://github.com/krallin/tini/releases/download/${TINI_VERSION}/tini /tini
+     RUN chmod +x /tini
+     ENTRYPOINT ["/tini", "--"]
+diff --git a/tpl/README.md.in b/tpl/README.md.in
+index 9f58fcb..b38fe98 100644
+--- a/tpl/README.md.in
++++ b/tpl/README.md.in
+@@ -59,7 +59,7 @@ In Docker, you will want to use an entrypoint so you don't have to remember
+ to manually invoke Tini:
+ 
+     # Add Tini
+-    ENV TINI_VERSION v@tini_VERSION_MAJOR@.@tini_VERSION_MINOR@.@tini_VERSION_PATCH@
++    ENV TINI_VERSION=v@tini_VERSION_MAJOR@.@tini_VERSION_MINOR@.@tini_VERSION_PATCH@
+     ADD https://github.com/krallin/tini/releases/download/${TINI_VERSION}/tini /tini
+     RUN chmod +x /tini
+     ENTRYPOINT ["/tini", "--"]
+-- 
+2.51.2
+

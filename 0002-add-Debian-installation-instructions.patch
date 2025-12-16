@@ -1,0 +1,51 @@
+From 07b31393cab159b1c4480d1fe6c18e8b060e8e6e Mon Sep 17 00:00:00 2001
+From: Peter van Dijk <peter.van.dijk@powerdns.com>
+Date: Fri, 8 May 2020 11:40:46 +0200
+Subject: [PATCH 02/15] add Debian installation instructions
+
+---
+ README.md        | 8 ++++++++
+ tpl/README.md.in | 8 ++++++++
+ 2 files changed, 16 insertions(+)
+
+diff --git a/README.md b/README.md
+index d3f4489..b262540 100644
+--- a/README.md
++++ b/README.md
+@@ -107,6 +107,14 @@ Using Nix, you can use the following command to install Tini:
+ 
+     nix-env --install tini
+ 
++### Debian ###
++
++On Debian (Buster or newer), you can use the following command to install Tini:
++
++    apt-get install tini
++
++Note that this installs `/usr/bin/tini` (and `/usr/bin/tini-static`), not `/tini`.
++
+ ### Other Platforms ###
+ 
+ ARM and 32-bit binaries are available! You can find the complete list of
+diff --git a/tpl/README.md.in b/tpl/README.md.in
+index c68c7f0..71acc13 100644
+--- a/tpl/README.md.in
++++ b/tpl/README.md.in
+@@ -107,6 +107,14 @@ Using Nix, you can use the following command to install Tini:
+ 
+     nix-env --install tini
+ 
++### Debian ###
++
++On Debian (Buster or newer), you can use the following command to install Tini:
++
++    apt-get install tini
++
++Note that this installs `/usr/bin/tini` (and `/usr/bin/tini-static`), not `/tini`.
++
+ ### Other Platforms ###
+ 
+ ARM and 32-bit binaries are available! You can find the complete list of
+-- 
+2.51.2
+

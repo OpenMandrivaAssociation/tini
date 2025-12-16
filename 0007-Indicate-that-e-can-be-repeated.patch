@@ -1,0 +1,26 @@
+From b9f42a0e7bb46efea0c9e3d8610c96ab53b467f8 Mon Sep 17 00:00:00 2001
+From: Thomas Orozco <torozco@fb.com>
+Date: Sat, 14 Nov 2020 13:20:23 +0000
+Subject: [PATCH 07/15] Indicate that -e can be repeated
+
+See #148
+---
+ src/tini.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/tini.c b/src/tini.c
+index eb62015..2c873f9 100644
+--- a/src/tini.c
++++ b/src/tini.c
+@@ -247,7 +247,7 @@ void print_usage(char* const name, FILE* const file) {
+ 	fprintf(file, "  -v: Generate more verbose output. Repeat up to 3 times.\n");
+ 	fprintf(file, "  -w: Print a warning when processes are getting reaped.\n");
+ 	fprintf(file, "  -g: Send signals to the child's process group.\n");
+-	fprintf(file, "  -e EXIT_CODE: Remap EXIT_CODE (from 0 to 255) to 0.\n");
++	fprintf(file, "  -e EXIT_CODE: Remap EXIT_CODE (from 0 to 255) to 0 (can be repeated).\n");
+ 	fprintf(file, "  -l: Show license and exit.\n");
+ #endif
+ 
+-- 
+2.51.2
+

@@ -1,0 +1,71 @@
+From 71911f96991ebcb785e6539f07a6daa583515747 Mon Sep 17 00:00:00 2001
+From: Cedric Meury <cedric@meury.com>
+Date: Thu, 1 Sep 2016 14:03:40 +0200
+Subject: [PATCH 06/15] add installation instructos for Arch Linux
+
+---
+ README.md        | 11 +++++++++++
+ tpl/README.md.in | 11 +++++++++++
+ 2 files changed, 22 insertions(+)
+
+diff --git a/README.md b/README.md
+index 76ed5f2..5ed2d7c 100644
+--- a/README.md
++++ b/README.md
+@@ -121,6 +121,7 @@ Using Nix, you can use the following command to install Tini:
+ 
+     nix-env --install tini
+ 
++
+ ### Debian ###
+ 
+ On Debian (Buster or newer), you can use the following command to install Tini:
+@@ -129,6 +130,16 @@ On Debian (Buster or newer), you can use the following command to install Tini:
+ 
+ Note that this installs `/usr/bin/tini` (and `/usr/bin/tini-static`), not `/tini`.
+ 
++
++### Arch Linux ###
++
++On Arch Linux, there is a package available on the [AUR](https://wiki.archlinux.org/index.php/Arch_User_Repository).
++Install using the [official instructions](https://wiki.archlinux.org/index.php/Arch_User_Repository#Installing_packages)
++or use an [AUR helper](https://wiki.archlinux.org/index.php/AUR_helpers):
++
++    pacaur -S tini
++
++
+ ### Other Platforms ###
+ 
+ ARM and 32-bit binaries are available! You can find the complete list of
+diff --git a/tpl/README.md.in b/tpl/README.md.in
+index 2124c5e..c1dfe81 100644
+--- a/tpl/README.md.in
++++ b/tpl/README.md.in
+@@ -121,6 +121,7 @@ Using Nix, you can use the following command to install Tini:
+ 
+     nix-env --install tini
+ 
++
+ ### Debian ###
+ 
+ On Debian (Buster or newer), you can use the following command to install Tini:
+@@ -129,6 +130,16 @@ On Debian (Buster or newer), you can use the following command to install Tini:
+ 
+ Note that this installs `/usr/bin/tini` (and `/usr/bin/tini-static`), not `/tini`.
+ 
++
++### Arch Linux ###
++
++On Arch Linux, there is a package available on the [AUR](https://wiki.archlinux.org/index.php/Arch_User_Repository).
++Install using the [official instructions](https://wiki.archlinux.org/index.php/Arch_User_Repository#Installing_packages)
++or use an [AUR helper](https://wiki.archlinux.org/index.php/AUR_helpers):
++
++    pacaur -S tini
++
++
+ ### Other Platforms ###
+ 
+ ARM and 32-bit binaries are available! You can find the complete list of
+-- 
+2.51.2
+

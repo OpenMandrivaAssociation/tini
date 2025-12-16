@@ -1,0 +1,61 @@
+From 7fdac39561b3bb4b9f076e7104c63a96acfad1b8 Mon Sep 17 00:00:00 2001
+From: Jim Crowley <james.crowley@ibm.com>
+Date: Mon, 20 Apr 2020 11:15:10 -0400
+Subject: [PATCH 03/15] Adding example of how to verify checksums
+
+---
+ README.md        | 13 +++++++++++++
+ tpl/README.md.in | 13 +++++++++++++
+ 2 files changed, 26 insertions(+)
+
+diff --git a/README.md b/README.md
+index b262540..e7e24db 100644
+--- a/README.md
++++ b/README.md
+@@ -92,6 +92,19 @@ your package manager):
+      && gpg --batch --verify /tini.asc /tini
+ 
+ 
++### Verifying binaries via checksum ###
++
++The `tini` and `tini-static` binaries have generated checksums (`SHA1` and `SHA256`).
++
++You can verify their checksums using `sha1sum` and `sha256sum` (which you may install using
++your package manager):
++
++    ENV TINI_VERSION v0.19.0
++    RUN wget --no-check-certificate --no-cookies --quiet https://github.com/krallin/tini/releases/download/${TINI_VERSION}/tini-amd64 \
++        && wget --no-check-certificate --no-cookies --quiet https://github.com/krallin/tini/releases/download/${TINI_VERSION}/tini-amd64.sha256sum \
++        && echo "$(cat tini-amd64.sha256sum)" | sha256sum -c
++
++
+ ### Alpine Linux Package ###
+ 
+ On Alpine Linux, you can use the following command to install Tini:
+diff --git a/tpl/README.md.in b/tpl/README.md.in
+index 71acc13..3f95895 100644
+--- a/tpl/README.md.in
++++ b/tpl/README.md.in
+@@ -92,6 +92,19 @@ your package manager):
+      && gpg --batch --verify /tini.asc /tini
+ 
+ 
++### Verifying binaries via checksum ###
++
++The `tini` and `tini-static` binaries have generated checksums (`SHA1` and `SHA256`).
++
++You can verify their checksums using `sha1sum` and `sha256sum` (which you may install using
++your package manager):
++
++    ENV TINI_VERSION v@tini_VERSION_MAJOR@.@tini_VERSION_MINOR@.@tini_VERSION_PATCH@
++    RUN wget --no-check-certificate --no-cookies --quiet https://github.com/krallin/tini/releases/download/${TINI_VERSION}/tini-amd64 \
++        && wget --no-check-certificate --no-cookies --quiet https://github.com/krallin/tini/releases/download/${TINI_VERSION}/tini-amd64.sha256sum \
++        && echo "$(cat tini-amd64.sha256sum)" | sha256sum -c
++
++
+ ### Alpine Linux Package ###
+ 
+ On Alpine Linux, you can use the following command to install Tini:
+-- 
+2.51.2
+
