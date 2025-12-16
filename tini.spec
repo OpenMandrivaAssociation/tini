@@ -10,6 +10,7 @@ URL:		https://github.com/krallin/tini
 License:	MIT
 Group:		System
 BuildRequires:	cmake
+BuildRequires:	glibc-static-devel
 BuildSystem:	cmake
 
 %patchlist
